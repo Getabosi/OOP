@@ -40,6 +40,18 @@ class Student:
             f"Завершенные курсы: {finished_courses_str}"
         )
 
+    def __gt__(self, other):
+        if not isinstance(other, Student):
+            return self.average_grade() > other.average_grade()
+
+    def __lt__(self, other):
+        if not isinstance(other, Student):
+            return self.average_grade() < other.average_grade()
+
+    def __eq__(self, other):
+        if not isinstance(other, Student):
+            return self.average_grade() == other.average_grade()
+
 
 class Mentor:
     def __init__(self, name, surname):
@@ -70,6 +82,18 @@ class Lecturer(Mentor):
             f"Фамилия: {self.surname}\n"
             f"Средняя оценка за лекции: {self.average_grade()}"
         )
+
+    def __gt__(self, other):
+        if not isinstance(other, Lecturer):
+            return self.average_grade() > other.average_grade()
+
+    def __lt__(self, other):
+        if not isinstance(other, Lecturer):
+            return self.average_grade() < other.average_grade()
+
+    def __eq__(self, other):
+        if not isinstance(other, Lecturer):
+            return self.average_grade() == other.average_grade()
 
 
 class Reviewer(Mentor):
@@ -157,29 +181,55 @@ student2.rate_lecture(lecturer1, "Python", 7)
 student2.rate_lecture(lecturer1, "Java", 9)
 student2.rate_lecture(lecturer2, "Python", 6)
 
-print(student1.grades)
-print(student2.grades)
-print(lecturer1.grades)
-print(lecturer2.grades)
+print("=== Оценки студентов ===")
+print(f"student1.grades: {student1.grades}")
+print(f"student2.grades: {student2.grades}")
 
-print()
+print("\n=== Оценки лекторов ===")
+print(f"lecturer1.grades: {lecturer1.grades}")
+print(f"lecturer2.grades: {lecturer2.grades}")
+
+print("\n=== Информация о студентах ===")
 print(student1)
 print()
 print(student2)
-print()
+
+print("\n=== Информация о лекторах ===")
 print(lecturer1)
 print()
 print(lecturer2)
-print()
+
+print("\n=== Информация о ревьюверах ===")
 print(reviewer1)
 print()
 print(reviewer2)
-print()
 
+print("\n=== Сравнение студентов ===")
+print(f"student1 > student2: {student1 > student2}")
+print(f"student1 < student2: {student1 < student2}")
+print(f"student1 == student2: {student1 == student2}")
+
+print("\n=== Сравнение лекторов ===")
+print(f"lecturer1 > lecturer2: {lecturer1 > lecturer2}")
+print(f"lecturer1 < lecturer2: {lecturer1 < lecturer2}")
+print(f"lecturer1 == lecturer2: {lecturer1 == lecturer2}")
+
+print("\n=== Средние оценки по курсам ===")
 students_list = [student1, student2]
 lecturers_list = [lecturer1, lecturer2]
 
-print(average_hw_grade(students_list, "Python"))
-print(average_hw_grade(students_list, "Java"))
-print(average_lecture_grade(lecturers_list, "Python"))
-print(average_lecture_grade(lecturers_list, "Java"))
+print(
+    f"Средняя оценка за ДЗ по курсу Python: {average_hw_grade(students_list, 'Python')}"
+)
+print(f"Средняя оценка за ДЗ по курсу Java: {average_hw_grade(students_list, 'Java')}")
+print(f"Средняя оценка за ДЗ по курсу Git: {average_hw_grade(students_list, 'Git')}")
+
+print(
+    f"\nСредняя оценка за лекции по курсу Python: {average_lecture_grade(lecturers_list, 'Python')}"
+)
+print(
+    f"Средняя оценка за лекции по курсу Java: {average_lecture_grade(lecturers_list, 'Java')}"
+)
+print(
+    f"Средняя оценка за лекции по курсу Git: {average_lecture_grade(lecturers_list, 'Git')}"
+)

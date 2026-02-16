@@ -39,6 +39,18 @@ class Student:
             f"Завершенные курсы: {finished_courses_str}"
         )
 
+    def __gt__(self, other):
+        if not isinstance(other, Student):
+            return self.average_grade() > other.average_grade()
+
+    def __lt__(self, other):
+        if not isinstance(other, Student):
+            return self.average_grade() < other.average_grade()
+
+    def __eq__(self, other):
+        if not isinstance(other, Student):
+            return self.average_grade() == other.average_grade()
+
 
 class Mentor:
     def __init__(self, name, surname):
@@ -69,6 +81,18 @@ class Lecturer(Mentor):
             f"Фамилия: {self.surname}\n"
             f"Средняя оценка за лекции: {self.average_grade()}"
         )
+
+    def __gt__(self, other):
+        if not isinstance(other, Lecturer):
+            return self.average_grade() > other.average_grade()
+
+    def __lt__(self, other):
+        if not isinstance(other, Lecturer):
+            return self.average_grade() < other.average_grade()
+
+    def __eq__(self, other):
+        if not isinstance(other, Lecturer):
+            return self.average_grade() == other.average_grade()
 
 
 class Reviewer(Mentor):
